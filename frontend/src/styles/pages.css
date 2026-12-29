@@ -1,0 +1,358 @@
+.page {
+  padding: clamp(28px, 3vw, 52px) 0.25rem;
+}
+.page > h1,
+.digital h1 {
+  margin-bottom: 1.15rem;
+}
+.page .tabs button {
+  font-size: 1.15rem;
+}
+main .back {
+  margin: 1.25rem 0.3rem;
+}
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(335px, 1fr);
+  gap: 1.65rem 1.25rem;
+  align-items: start;
+}
+.details .photo {
+  aspect-ratio: 1.9;
+  border-radius: var(--radius);
+}
+.details h1 {
+  margin: 0.28em 0.08em 0.21em;
+}
+.details .meta {
+  font-size: 1.24rem;
+  margin-left: 0.4rem;
+}
+.about {
+  margin-inline: 0.35rem;
+  border-top: 1px solid var(--strong);
+  padding-top: 1.4rem;
+  max-width: 74ch;
+}
+.about h2 {
+  font-size: 1.65rem;
+}
+.booking {
+  grid-area: 1/2/3/3;
+  background: var(--ticket);
+  padding: 1.6rem 2rem 2.4rem;
+  border-radius: var(--radius);
+  font-size: 1.08rem;
+  position: relative;
+}
+.booking h2 {
+  font-size: clamp(2rem, 3.9vw, 3.3rem);
+  margin-bottom: 1.2rem;
+}
+.booking .zero {
+  align-self: flex-end;
+  color: var(--active);
+}
+.booking p:not(.warning) {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.booking .primary,
+.auth .primary {
+  width: 100%;
+}
+.booking .tear {
+  border-top: 2px dashed #a393cd;
+  margin: 1.5rem -2rem 0.8rem;
+  position: relative;
+}
+.tear:after {
+  left: 100%;
+}
+.quantity {
+  display: flex;
+  align-items: center;
+  border: 1px solid #898099;
+  border-radius: 10px;
+}
+.quantity button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.quantity output {
+  padding: 0 0.6rem;
+  font-size: 1.15em;
+}
+.seat-layout {
+  margin-top: 1rem;
+  max-height: 45vh;
+  overflow: auto;
+  padding: 0.35rem;
+}
+.seat-layout legend {
+  font-size: 0.95rem;
+}
+.seat-layout button {
+  min-height: 44px;
+  padding: 0.4rem;
+  min-width: 44px;
+  border-radius: 8px;
+  border: 1px solid var(--muted);
+}
+.seat-layout button:disabled {
+  text-decoration: line-through;
+}
+.seat-layout button[aria-pressed='true'] {
+  color: white;
+  background: var(--active);
+}
+.pass {
+  grid-template-columns: 34% 38% 28%;
+  min-height: clamp(235px, 18.75vw, 305px);
+  margin-top: 2.25rem;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.pass .photo {
+  border-radius: var(--radius);
+}
+.pass-info,
+.pass .stub {
+  padding: 1.5rem 2.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+}
+.pass .stub {
+  gap: 1.4rem;
+}
+.pass .eyebrow {
+  letter-spacing: 0.46em;
+}
+.pass .meta {
+  font-size: clamp(1rem, 1.48vw, 1.18rem);
+}
+.page:has(.pass) {
+  padding-top: 2rem;
+}
+.page:has(.pass) h1 {
+  font-size: clamp(2.6rem, 5.6vw, 4.7rem);
+  margin-bottom: 0.75rem;
+}
+.pass h2 {
+  font-size: clamp(2rem, 4.6vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+.pass strong {
+  font-weight: 500;
+  font-size: 1.4rem;
+}
+.pass .watermark {
+  color: #cbbdf3;
+  width: 10rem;
+  height: 10rem;
+}
+.digital h1 {
+  font-size: clamp(2rem, 4.5vw, 4rem);
+}
+.receipt {
+  padding-top: 2rem;
+}
+.auth {
+  max-width: 1250px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 6vw;
+  align-items: center;
+  min-height: 96dvh;
+  padding: 2rem 0;
+}
+.auth .logo {
+  margin-bottom: 1.6rem;
+}
+.auth h1 {
+  font-size: 3rem;
+}
+.auth aside {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--ticket);
+}
+.auth aside img {
+  width: 100%;
+  height: clamp(300px, 52vh, 650px);
+  object-fit: cover;
+}
+.auth h2 {
+  padding: 2rem;
+  font-size: clamp(2rem, 3.3vw, 3rem);
+}
+.form-grid,
+.fields,
+.tags {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1.65rem;
+}
+.form-grid {
+  align-items: start;
+  max-width: 1200px;
+  margin: 2rem 0;
+  gap: clamp(1.6rem, 4vw, 4rem);
+}
+.form-grid > .stack,
+.editor,
+.seats {
+  border-top: 1px solid var(--line);
+  padding-top: 1.5rem;
+}
+.editor,
+.seats {
+  margin-top: 2rem;
+  max-width: 960px;
+}
+.editor h2:not(:first-child) {
+  margin-top: 1rem;
+}
+.editor summary {
+  padding: 0.65rem 0;
+}
+.tags {
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.35rem;
+  padding: 1rem;
+  background: var(--wash);
+  border-radius: 10px;
+}
+.tags label {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.9rem;
+  font-weight: 450;
+  min-height: 38px;
+  cursor: pointer;
+}
+.section-heading {
+  margin-block: 2rem 1rem;
+}
+.list-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.list-row p {
+  color: var(--muted);
+}
+@media (min-width: 1100px) and (min-height: 850px) {
+  .booking {
+    position: sticky;
+    top: 2rem;
+  }
+}
+@media (max-width: 1040px) {
+  .pass-info,
+  .pass .stub,
+  .booking {
+    padding: 1.5rem;
+  }
+  .booking .tear {
+    margin-inline: -1.5rem;
+  }
+  .pass {
+    grid-template-columns: 30% 41% 29%;
+  }
+  .pass .primary {
+    padding: 0.7rem 0.85rem;
+  }
+}
+@media (max-width: 840px) {
+  .details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .booking {
+    grid-area: auto;
+  }
+  .booking .zero {
+    position: absolute;
+    top: 1.75rem;
+    right: 1.5rem;
+  }
+  .booking h2 {
+    padding-right: 2rem;
+    margin-bottom: 0.25rem;
+  }
+  .booking .tear {
+    margin-block: 0.7rem;
+  }
+  .details .meta {
+    font-size: 1.05rem;
+  }
+  .auth {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+    align-items: start;
+  }
+  .auth aside {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  .pass .photo {
+    aspect-ratio: 1.95;
+  }
+  .pass .stub {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.5rem 1.2rem;
+  }
+  .pass .watermark {
+    height: 6rem;
+    width: 6rem;
+  }
+  .pass-info {
+    padding: 1.25rem;
+  }
+  .pass .eyebrow {
+    font-size: 0.78rem;
+  }
+  .pass strong {
+    font-size: 1.1rem;
+  }
+  .details h1 {
+    font-size: clamp(2.25rem, 9vw, 3rem);
+    margin: 0.45em 0 0.35em;
+  }
+  .details .meta {
+    margin: 0;
+  }
+  main .back {
+    margin: 0.6rem 0;
+  }
+  .page {
+    padding-inline: 0;
+  }
+  .page .tabs button {
+    font-size: 1rem;
+  }
+  .booking {
+    padding: 1.4rem 1.25rem;
+  }
+  .booking .tear {
+    margin-inline: -1.25rem;
+  }
+  .auth h1 {
+    font-size: 2.6rem;
+  }
+}

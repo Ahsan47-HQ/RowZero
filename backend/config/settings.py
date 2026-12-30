@@ -41,6 +41,14 @@ CSRF_TRUSTED_ORIGINS = [
     if origin.strip()
 ]
 
+CORS_ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv("ROWZERO_CORS_ALLOWED_ORIGINS", "").split(",")
+    if origin.strip()
+]
+
+CORS_URLS_REGEX = r"^/api/" # Allow URLs only starting with API (additional filter to allowed origins)
+
 # Application definition
 
 INSTALLED_APPS = [

@@ -5,7 +5,7 @@ RowZero is a full-stack platform for discovering events, booking tickets, and ma
 ## Features
 
 - **Discover events** by category, city, or date. Event pages show the venue, schedule, and ticket availability.
-- **Book tickets** for general admission or choose assigned seats where available. Review a temporary hold before confirming, then manage the booking under **My tickets**.
+- **Book tickets** for general admission or choose assigned seats where available. Review a temporary hold (expiry time = 10 minutes) before confirming, then manage the booking under **My tickets**.
 - **Manage events** from an organizer account. Create drafts, publish events, configure seating layouts, and invite team members.
 
 ## Tech stack and project structure

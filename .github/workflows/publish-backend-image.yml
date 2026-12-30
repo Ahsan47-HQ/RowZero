@@ -1,7 +1,19 @@
-name: Publish RowZero backend image
+name: Build and deploy RowZero backend
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - ".github/workflows/publish-backend-image.yml"
   workflow_dispatch:
+  
+concurrency:
+  group: rowzero-api-production
+  cancel-in-progress: false
+  
+env:
+  IMAGE: ghcr.io/ahsan47-hq/rowzero-api:${{ github.sha }}
   
 jobs:
   publish:
@@ -9,14 +21,11 @@ jobs:
     permissions:
       contents: read
       packages: write
-  
-    env:
-        IMAGE: ghcr.io/ahsan47-hq/rowzero-api:${{ github.sha }}
-    
+
     steps:
       - uses: actions/checkout@v4
 
-      - name: Log in to GitHub Container Registry
+      - name: Log in to GHCR
         uses: docker/login-action@v3
         with:
           registry: ghcr.io
@@ -27,3 +36,38 @@ jobs:
         run: |
           docker build --platform linux/amd64 --tag "$IMAGE" ./backend
           docker push "$IMAGE"
+          
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - name: Log in to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_BFD1753AAC8D4F5D9508D7A91AEFC471 }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_26CE95BB6164465787017ABBA96097D7 }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_7840ED6C785B482D8CC896640ACD2CD8 }}
+
+      - name: Switch App Service to the published image
+        run: |
+          az webapp config set \
+            --resource-group rowzero-rg \
+            --name rowzero-api \
+            --linux-fx-version "DOCKER|$IMAGE" \
+            --output none
+
+      - name: Check the public events API
+        run: |
+          hostname=$(az webapp show \
+            --resource-group rowzero-rg \
+            --name rowzero-api \
+            --query defaultHostName \
+            --output tsv)
+          curl --fail --silent --show-error \
+            --retry 10 --retry-all-errors --retry-delay 10 --max-time 15 \
+            "https://${hostname}/api/public/events/"
